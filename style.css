@@ -1,0 +1,307 @@
+/* gegl-control-points: a page about dropping points on a photograph.
+   Paper, ink, poppy red and leaf green; the recurring mark is the point
+   itself, a dot in a ring with its reach drawn around it. */
+
+:root {
+  --paper: #f3efe6;
+  --paper-2: #e9e3d5;
+  --ink: #1e1c19;
+  --ink-2: #4a453d;
+  --rule: #c9c0ad;
+  --poppy: #b3241b;
+  --poppy-dark: #8e1a13;
+  --leaf: #2e5a29;
+  --serif: Charter, "Bitstream Charter", "Charis SIL", "Iowan Old Style",
+    "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "DejaVu Sans Mono", "Liberation Mono", Menlo,
+    Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1.08rem/1.6 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--poppy-dark); text-underline-offset: 0.15em; }
+a:hover { color: var(--poppy); }
+
+code, pre, .mono { font-family: var(--mono); font-size: 0.86em; }
+code { background: var(--paper-2); padding: 0.05em 0.3em; border-radius: 2px; }
+
+pre {
+  background: #22201c;
+  color: #eee6d6;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  border-left: 4px solid var(--poppy);
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+.text { max-width: 41rem; }
+
+/* the point mark */
+
+.pt {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font: 700 0.8rem/1 var(--mono);
+  position: relative;
+  flex: none;
+}
+.pt::after {
+  content: "";
+  position: absolute;
+  inset: -0.45rem;
+  border-radius: 50%;
+  border: 1px dashed currentColor;
+  opacity: 0.55;
+}
+
+/* masthead */
+
+.mast {
+  border-bottom: 1px solid var(--rule);
+  padding: 1rem 0 0.6rem;
+}
+.mast .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  align-items: baseline;
+  justify-content: space-between;
+  font: 0.8rem/1.4 var(--mono);
+  color: var(--ink-2);
+}
+.mast a { color: var(--ink-2); }
+.mast nav a { margin-right: 0.9rem; }
+
+.intro { padding: 2.6rem 0 1.4rem; }
+.kicker {
+  font: 0.82rem/1.4 var(--mono);
+  color: var(--ink-2);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.02em;
+}
+h1 {
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 1;
+  margin: 0 0 1.1rem;
+  letter-spacing: -0.01em;
+}
+h1 .red { color: var(--poppy); }
+.lede { font-size: 1.22rem; line-height: 1.55; margin: 0; }
+.lede strong { font-weight: 600; background: linear-gradient(transparent 62%, rgba(179, 36, 27, 0.18) 62%); }
+
+/* the plate: a photo with points dropped on it */
+
+.plate { margin: 1.6rem 0 0; }
+.plate input { position: absolute; opacity: 0; pointer-events: none; }
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 600 / 277;
+  background: #111;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.frame .marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  pointer-events: none;
+}
+.frame .marker .pt {
+  background: rgba(20, 18, 16, 0.55);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.frame .marker .pt::after { display: none; }
+.frame .reach {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+#poppy-photo:checked ~ .frame .v-photo,
+#poppy-result:checked ~ .frame .v-result,
+#poppy-mask:checked ~ .frame .v-mask { display: block; }
+
+.show {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.7rem 0 0;
+  font: 0.85rem/1 var(--mono);
+}
+.show > span { color: var(--ink-2); margin-right: 0.4rem; }
+.show label {
+  cursor: pointer;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.show label:hover { background: var(--paper-2); }
+#poppy-photo:checked ~ .show label[for="poppy-photo"],
+#poppy-result:checked ~ .show label[for="poppy-result"],
+#poppy-mask:checked ~ .show label[for="poppy-mask"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.plate input:focus-visible ~ .show label { outline: none; }
+#poppy-photo:focus-visible ~ .show label[for="poppy-photo"],
+#poppy-result:focus-visible ~ .show label[for="poppy-result"],
+#poppy-mask:focus-visible ~ .show label[for="poppy-mask"] {
+  outline: 2px solid var(--poppy);
+  outline-offset: 2px;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.8rem 2rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.legend li { display: flex; gap: 0.9rem; align-items: flex-start; }
+.legend .pt { color: var(--poppy); margin: 0.35rem 0.4rem 0 0.4rem; }
+.legend li:nth-child(2) .pt { color: var(--leaf); }
+.legend b { font-weight: 600; }
+.legend .mono { display: block; color: var(--ink-2); }
+
+.caption { color: var(--ink-2); font-size: 0.95rem; margin: 0.9rem 0 0; }
+
+/* sections, numbered like the eight points */
+
+.points-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(243, 239, 230, 0.94);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 2.6rem;
+}
+.points-nav ol {
+  display: flex;
+  gap: 0.2rem 1.1rem;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0.55rem 0;
+  font: 0.8rem/1.3 var(--mono);
+}
+.points-nav a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.points-nav a:hover { color: var(--poppy); }
+.points-nav b { color: var(--poppy); font-weight: 700; margin-right: 0.3rem; }
+
+section { padding: 3rem 0 0.5rem; scroll-margin-top: 3rem; }
+section + section { border-top: 1px solid var(--rule); margin-top: 2rem; }
+
+.sec-head { display: flex; gap: 1.1rem; align-items: center; margin: 0 0 1.2rem; }
+.sec-head .pt { color: var(--poppy); width: 2.4rem; height: 2.4rem; font-size: 0.95rem; }
+.sec-head .tag { display: block; font: 0.78rem/1.2 var(--mono); color: var(--ink-2); letter-spacing: 0.04em; }
+h2 { font-weight: 400; font-size: 1.9rem; line-height: 1.15; margin: 0.1rem 0 0; }
+h3 { font-size: 1.15rem; margin: 1.8rem 0 0.4rem; }
+
+/* rose triptych */
+
+.trip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 1.4rem 0 0;
+}
+.trip figure { margin: 0; }
+.trip img { width: 100%; height: auto; display: block; }
+.trip figcaption { font: 0.78rem/1.3 var(--mono); color: var(--ink-2); padding-top: 0.35rem; }
+
+.shot { margin: 1.4rem 0 0; }
+.shot img { width: 100%; height: auto; display: block; box-shadow: 0 0 0 1px var(--ink); }
+.shot figcaption { color: var(--ink-2); font-size: 0.95rem; margin-top: 0.5rem; }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; }
+
+/* the dialog's rows, as a list */
+
+dl.sliders { margin: 1rem 0 0; border-top: 1px solid var(--ink); }
+dl.sliders > div {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 0.9rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+dl.sliders dt { font: 600 0.86rem/1.5 var(--mono); }
+dl.sliders dd { margin: 0; }
+
+.release {
+  border: 2px solid var(--ink);
+  padding: 1.1rem 1.2rem;
+  background: #fbf8f2;
+  margin: 1.2rem 0;
+}
+.release .mono { color: var(--ink-2); }
+.release a.dl {
+  display: inline-block;
+  font: 700 0.95rem/1.3 var(--mono);
+  word-break: break-all;
+}
+
+table { border-collapse: collapse; font-size: 0.95rem; margin: 1rem 0; width: 100%; }
+th, td { text-align: left; padding: 0.4rem 0.8rem 0.4rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 0.8rem/1.3 var(--mono); border-bottom: 1px solid var(--ink); }
+td.num { font-family: var(--mono); font-size: 0.88rem; white-space: nowrap; }
+
+.formula {
+  font: 0.9rem/1.7 var(--mono);
+  background: var(--paper-2);
+  border-left: 4px solid var(--leaf);
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+footer {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--ink);
+  padding: 1.3rem 0 2.6rem;
+  font: 0.82rem/1.6 var(--mono);
+  color: var(--ink-2);
+}
+footer a { color: var(--ink-2); }
+
+@media (max-width: 760px) {
+  body { font-size: 1.02rem; }
+  .cols { grid-template-columns: 1fr; gap: 0; }
+  dl.sliders > div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .trip { grid-template-columns: 1fr; }
+  .frame .marker .pt { width: 1.6rem; height: 1.6rem; font-size: 0.7rem; }
+  .lede { font-size: 1.1rem; }
+  h2 { font-size: 1.6rem; }
+  .points-nav ol { gap: 0.2rem 0.8rem; }
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gegl-control-points: control points for GIMP 3</title>
+<meta name="description" content="Control points for GIMP 3: drop up to eight points on a photo; each changes brightness, contrast, saturation, warmth and structure of the nearby pixels that look like the pixel under it. No mask, no selection. A GEGL filter, GPL-3.0-or-later.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gegl-control-points: control points for GIMP 3">
+<meta property="og:description" content="Drop a point on the red flower: the flower changes, the green leaves around it do not. U Point style local adjustments as a non-destructive GIMP 3 filter.">
+<meta property="og:url" content="https://sandbranch.github.io/gegl-control-points/">
+<meta property="og:image" content="https://sandbranch.github.io/gegl-control-points/img/poppy-result.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="277">
+<meta property="og:image:alt" content="Red poppies among green leaves; the big poppy made lighter and paler by a control point">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <span>sandbranch / gegl-control-points</span>
+    <nav>
+      <a href="https://github.com/sandbranch/gegl-control-points">source</a>
+      <a href="https://github.com/sandbranch/gegl-control-points/releases/tag/v0.1.0">release 0.1.0</a>
+      <a href="https://github.com/sandbranch/gegl-control-points/issues">issues</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="intro">
+    <p class="kicker">a GEGL filter for GIMP 3 &middot; Colors &gt; Control Points...</p>
+    <h1>Control <span class="red">Points</span></h1>
+    <div class="text">
+      <p class="lede">Place up to eight points on the image. Each point changes
+      brightness, contrast, saturation, warmth and structure of the pixels
+      near it <strong>that look like the pixel under it</strong>. A point on a
+      red flower brightens the flower and leaves the green leaves around it
+      alone, without a mask or a selection.</p>
+    </div>
+  </div>
+
+  <div class="plate">
+    <input type="radio" name="poppy" id="poppy-photo">
+    <input type="radio" name="poppy" id="poppy-result" checked>
+    <input type="radio" name="poppy" id="poppy-mask">
+
+    <div class="frame">
+      <img class="v-photo" src="img/poppy-photo.jpg" width="600" height="277" alt="Red poppies among green leaves and grass, as photographed">
+      <img class="v-result" src="img/poppy-result.jpg" width="600" height="277" alt="The same photo with two control points: the big poppy lighter and less saturated, the leaves at the bottom left warmer, everything else unchanged">
+      <img class="v-mask" src="img/poppy-mask.jpg" width="600" height="277" alt="Mask of all points: white on the big poppy and on the leaves at the bottom left, black elsewhere, including the other poppies">
+
+      <span class="reach" style="left:39%;top:32.8%;width:40%" aria-hidden="true"></span>
+      <span class="reach" style="left:25%;top:81.8%;width:40%" aria-hidden="true"></span>
+      <span class="marker" style="left:39%;top:32.8%"><span class="pt" aria-label="point 1">1</span></span>
+      <span class="marker" style="left:25%;top:81.8%"><span class="pt" aria-label="point 2">2</span></span>
+    </div>
+
+    <div class="show" role="group" aria-label="Show">
+      <span>Show</span>
+      <label for="poppy-photo">photo</label>
+      <label for="poppy-result">result</label>
+      <label for="poppy-mask">mask of all points</label>
+    </div>
+
+    <ul class="legend">
+      <li><span class="pt">1</span><div><b>On the big poppy.</b>
+        <span class="mono">brightness +40, saturation -60, size 20, selectivity 50</span></div></li>
+      <li><span class="pt">2</span><div><b>On the leaves at the bottom left.</b>
+        <span class="mono">warmth +70, size 20, selectivity 50</span></div></li>
+    </ul>
+    <p class="caption">The dashed circles are each point's reach (size 20: a fifth
+    of the longer side). The leaves next to the poppy and the other poppies do
+    not change. In the mask, white is fully changed and black not at all.
+    Photo: Spring's Flowers, CC0.</p>
+  </div>
+
+</div>
+
+<nav class="points-nav" aria-label="Sections">
+  <div class="wrap">
+    <ol>
+      <li><a href="#p1"><b>1</b>examples</a></li>
+      <li><a href="#p2"><b>2</b>in GIMP</a></li>
+      <li><a href="#p3"><b>3</b>get it</a></li>
+      <li><a href="#p4"><b>4</b>build</a></li>
+      <li><a href="#p5"><b>5</b>command line</a></li>
+      <li><a href="#p6"><b>6</b>method</a></li>
+      <li><a href="#p7"><b>7</b>measured</a></li>
+      <li><a href="#p8"><b>8</b>credits</a></li>
+    </ol>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="p1">
+  <div class="sec-head"><span class="pt">1</span><div><span class="tag">point 1</span><h2>A rose, two points</h2></div></div>
+  <div class="text">
+    <p>Point 1 on the rose: saturation +40, structure +60, brightness -15.
+    Point 2 on the background: brightness -40, saturation -50, size 40,
+    selectivity 30. The rose keeps its red while the green behind it goes
+    quiet.</p>
+  </div>
+  <div class="trip">
+    <figure><img src="img/rose-photo.jpg" width="600" height="400" alt="A red rose before soft green leaves, as photographed" loading="lazy"><figcaption>photo</figcaption></figure>
+    <figure><img src="img/rose-result.jpg" width="600" height="400" alt="The rose more saturated and detailed; the green background darker and greyer" loading="lazy"><figcaption>result</figcaption></figure>
+    <figure><img src="img/rose-mask.jpg" width="600" height="400" alt="Mask of all points: the front rose and a large soft area of background in white, the rose at the back dark" loading="lazy"><figcaption>mask of all points</figcaption></figure>
+  </div>
+  <p class="caption">Photo: Henrique Ferreira, CC0.</p>
+</section>
+
+<section id="p2">
+  <div class="sec-head"><span class="pt">2</span><div><span class="tag">point 2</span><h2>In GIMP</h2></div></div>
+  <div class="text">
+    <p>It is one GEGL operation, <code>control-points:adjust</code>, so in GIMP
+    3.2 it is a non-destructive filter: it stays editable on the layer, is
+    saved in the XCF, and can be stacked with other filters.
+    <b>Colors &gt; Control Points...</b> opens the dialog. Points are placed
+    with GIMP's own <b>Pick coordinates from the image</b> button: click the
+    button, then click on the image.</p>
+  </div>
+  <figure class="shot">
+    <img src="img/point-on-poppy.png" width="1280" height="860" alt="GIMP 3 with the Control Points dialog open: point 1 at X 0.390, Y 0.328, size 20, selectivity 50, brightness 41, saturation -59; the poppy on the canvas lighter" loading="lazy">
+    <figcaption>Point 1 placed on the poppy with the picker.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <dl class="sliders">
+      <div><dt>Point</dt><dd>which of the eight points the dialog shows. Every point that is on acts, whichever is shown.</dd></div>
+      <div><dt>Use this point</dt><dd>turns the point on. Point 1 is on at the start, the others off.</dd></div>
+      <div><dt>X, Y</dt><dd>where the point is, relative to the layer (0 to 1), so a preset fits images of any size.</dd></div>
+      <div><dt>Size</dt><dd>how far the point reaches, in percent of the longer side. Its influence falls smoothly to nothing at that distance.</dd></div>
+      <div><dt>Color selectivity</dt><dd>0 acts on everything in reach, 50 on colors like the one under the point, 100 only on nearly the same color.</dd></div>
+    </dl>
+    <dl class="sliders">
+      <div><dt>Brightness<br>Contrast<br>Saturation<br>Warmth<br>Structure</dt><dd>what the point does, each from -100 to 100.</dd></div>
+      <div><dt>Show</dt><dd>the result, the mask of the chosen point, or the mask of all points, to set size and selectivity by eye.</dd></div>
+      <div><dt>Structure size</dt><dd>the size of the detail that Structure changes, for all points.</dd></div>
+    </dl>
+  </div>
+
+  <div class="cols">
+    <div class="text">
+      <h3>A point with no adjustments</h3>
+      <p>still counts: where it is the stronger point, it holds the other
+      points back and protects that area. In the tests, a neutral point 60
+      pixels from a brightness +70 point lowers the change at its center from
+      8.5 to 5.1 L*.</p>
+      <h3>Why eight</h3>
+      <p>A GEGL operation has a fixed set of properties, so the number of
+      points is fixed. Eight is enough for a few objects with a point or two
+      each and a neutral point. For more, add the filter a second time; GIMP's
+      filter stack applies one after the other.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/mask-of-point.png" width="1280" height="773" alt="The dialog with Show set to the mask of point 1: the big poppy white, fading out at the edge of the point's reach" loading="lazy">
+      <figcaption>Show: mask of point. White is fully changed, black not at all.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="sec-head"><span class="pt">3</span><div><span class="tag">point 3</span><h2>Get it</h2></div></div>
+  <div class="text">
+    <div class="release">
+      <p style="margin-top:0"><span class="mono">release v0.1.0, published 2026-11-22</span><br>
+      <a class="dl" href="https://github.com/sandbranch/gegl-control-points/releases/download/v0.1.0/gegl-control-points-0.1.0-linux-x86_64.tar.gz">gegl-control-points-0.1.0-linux-x86_64.tar.gz</a>
+      &nbsp;<a class="mono" href="https://github.com/sandbranch/gegl-control-points/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a></p>
+      <p>Extract it into your home folder and restart GIMP:</p>
+      <pre><code>tar -xzf gegl-control-points-0.1.0-linux-x86_64.tar.gz -C ~</code></pre>
+      <p style="margin-bottom:0">That puts the filter in
+      <code>~/.local/share/gegl-0.4/plug-ins/gegl-control-points/</code>;
+      the <code>INSTALL.txt</code> there says how to uninstall.</p>
+    </div>
+    <p><b>Requirements.</b> GIMP 3.2. The download was built on Ubuntu 26.04.1
+    LTS (x86_64) against GIMP 3.2.8 and GEGL 0.4.72, for the native GIMP (not
+    the Flatpak or Snap), and checked only there. On other systems, build from
+    source (point 4).</p>
+  </div>
+</section>
+
+<section id="p4">
+  <div class="sec-head"><span class="pt">4</span><div><span class="tag">point 4</span><h2>Build from source</h2></div></div>
+  <div class="text">
+    <p>For the native GIMP 3 and its development files. On Debian and Ubuntu:</p>
+    <pre><code>sudo apt install gimp libgimp-3.0-dev meson ninja-build
+git clone https://github.com/sandbranch/gegl-control-points
+cd gegl-control-points
+meson setup build -Dmoduledir=$HOME/.local/share/gegl-0.4/plug-ins
+ninja -C build install</code></pre>
+    <p>Restart GIMP after installing. The tests also use the <code>gegl</code>
+    program (<code>sudo apt install gegl</code>).</p>
+  </div>
+</section>
+
+<section id="p5">
+  <div class="sec-head"><span class="pt">5</span><div><span class="tag">point 5</span><h2>On the command line</h2></div></div>
+  <div class="text">
+    <p>The poppy above, without GIMP:</p>
+    <pre><code>gegl photo.jpg -o out.png -- control-points:adjust \
+  p1-x=0.39 p1-y=0.33 p1-brightness=40 p1-saturation=-60 \
+  p2-enabled=true p2-x=0.25 p2-y=0.82 p2-warmth=70</code></pre>
+    <p>Properties: <code>point</code> (<code>p1</code> to <code>p8</code>),
+    <code>view</code> (<code>result</code>, <code>mask</code>, <code>all</code>),
+    <code>structure-size</code>, and for each point n: <code>pn-enabled</code>,
+    <code>pn-x</code>, <code>pn-y</code>, <code>pn-size</code>,
+    <code>pn-selectivity</code>, <code>pn-brightness</code>,
+    <code>pn-contrast</code>, <code>pn-saturation</code>,
+    <code>pn-warmth</code>, <code>pn-structure</code>.</p>
+  </div>
+</section>
+
+<section id="p6">
+  <div class="sec-head"><span class="pt">6</span><div><span class="tag">point 6</span><h2>How a point decides</h2></div></div>
+  <div class="text">
+    <p>A pixel close to a point in space <b>and</b> similar to it in brightness
+    and color gets a high weight; a far or different pixel a low one. The
+    color under a point is the mean of the 5 x 5 pixels there, in CIE Lab. With
+    d the distance to the point, R its reach and dE the color distance (with
+    lightness counted 0.4, because the parts of one object differ more in light
+    and shade than in hue):</p>
+    <div class="formula">w = (1 - (d/R)^2)^2 * exp(-dE^2 / (2 tau^2))   for d &lt; R, else 0
+tau = 25 * 50 / selectivity</div>
+    <p>The circle is the reach: pixels outside every circle are passed through
+    bit for bit. At selectivity 50, green leaves against a red flower (about
+    100 apart in these units) get nothing measurable. Several points are mixed
+    per pixel by their weights, so a point alone acts with exactly its own
+    weight and overlapping points blend without a seam.</p>
+    <p>Then, per pixel, in linear RGB: warmth, saturation, brightness (a
+    gamma on lightness), contrast around middle gray, and structure (detail
+    against a blur, soft limited so strong edges get no halos). Lightness
+    changes keep the chromaticity. Alpha, out-of-range and high dynamic range
+    values, and pixels that are not finite are handled, in every
+    precision GIMP offers. The full method, with all the formulas, is in the
+    <a href="https://github.com/sandbranch/gegl-control-points#method">README</a>.</p>
+  </div>
+</section>
+
+<section id="p7">
+  <div class="sec-head"><span class="pt">7</span><div><span class="tag">point 7</span><h2>Measured</h2></div></div>
+  <div class="cols">
+    <div>
+      <p>A generated red flower crossed by green leaf stripes, a point on a
+      petal (brightness +60, saturation -60): mean change in CIE dE within
+      half the size.</p>
+      <table>
+        <thead><tr><th>Selectivity</th><th>Flower</th><th>Leaves</th><th>Ratio</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">33.1</td><td class="num">27.4</td><td class="num">1.2</td></tr>
+          <tr><td class="num">25</td><td class="num">33.0</td><td class="num">4.24</td><td class="num">7.8</td></tr>
+          <tr><td class="num">50</td><td class="num">32.7</td><td class="num">0.012</td><td class="num">2660</td></tr>
+          <tr><td class="num">75</td><td class="num">32.2</td><td class="num">0.000</td><td class="num">10^7</td></tr>
+          <tr><td class="num">100</td><td class="num">31.5</td><td class="num">0</td><td class="num"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p>6000 x 4000 pixels (24 megapixels), best of three, 24 threads.</p>
+      <table>
+        <tbody>
+          <tr><td>1 point, size 20</td><td class="num">0.23 s</td></tr>
+          <tr><td>8 points, size 20</td><td class="num">0.33 s</td></tr>
+          <tr><td>8 points, size 60</td><td class="num">0.42 s</td></tr>
+          <tr><td>8 points, size 60, structure on</td><td class="num">0.56 s</td></tr>
+          <tr><td>gegl:gaussian-blur, std-dev 40, for scale</td><td class="num">0.43 s</td></tr>
+        </tbody>
+      </table>
+      <p>With one thread, eight points of size 60 take 3.3 s.</p>
+    </div>
+  </div>
+  <div class="text">
+    <p>Also checked: identical results for any tile size, thread count and
+    region; the same result in GIMP as on the gegl command line; settings kept
+    through XCF; 50 numeric checks, 48 of them also under AddressSanitizer and
+    UndefinedBehaviorSanitizer. Measured with GIMP 3.2.6, GEGL 0.4.72 and babl
+    0.1.128; all checks pass with GIMP 3.2.8. Details in the
+    <a href="https://github.com/sandbranch/gegl-control-points#tests">README</a>.</p>
+  </div>
+</section>
+
+<section id="p8">
+  <div class="sec-head"><span class="pt">8</span><div><span class="tag">point 8</span><h2>Where the idea comes from</h2></div></div>
+  <div class="text">
+    <p>The idea is the U Point technology of Nik Software (Viveza, Color Efex),
+    as published in its patents, US 6,728,421 and its family (inventor of the
+    parent: Nils Kokemohr), and in Binder, Steiding, Wille and Kokemohr,
+    &ldquo;Design of user interfaces for selective editing of digital photos
+    on touchscreen devices&rdquo;, Proc. SPIE 8667, 86671N (2013),
+    <a href="https://doi.org/10.1117/12.2003147">doi:10.1117/12.2003147</a>.
+    Every patent of the family has expired; the record of what was checked is
+    in <a href="https://github.com/sandbranch/gegl-control-points/blob/main/docs/patents.md">docs/patents.md</a>.
+    The formulas here are this operation's own. This project is not
+    affiliated with Nik, Google or DxO.</p>
+
+    <h3>Photos</h3>
+    <p>All CC0, from Wikimedia Commons:</p>
+    <ul>
+      <li>Poppies: <a href="https://commons.wikimedia.org/wiki/File:A_bright_red_poppy_flower.jpg">A bright red poppy flower</a>, Spring's Flowers.</li>
+      <li>Rose: <a href="https://commons.wikimedia.org/wiki/File:Red_roses_in_bloom_(Unsplash).jpg">Red roses in bloom</a>, Henrique Ferreira.</li>
+    </ul>
+
+    <h3>License</h3>
+    <p>GPL-3.0-or-later. Source, issues and releases are at
+    <a href="https://github.com/sandbranch/gegl-control-points">github.com/sandbranch/gegl-control-points</a>.
+    Bug reports go to the
+    <a href="https://github.com/sandbranch/gegl-control-points/issues">issues</a>.</p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    gegl-control-points 0.1.0 &middot; GPL-3.0-or-later &middot;
+    <a href="https://github.com/sandbranch">sandbranch</a>, GIMP 3 plug-ins and GEGL filters
+  </div>
+</footer>
+
+</body>
+</html>
