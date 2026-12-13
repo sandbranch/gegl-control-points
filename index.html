@@ -32,8 +32,8 @@
 <div class="wrap">
 
   <div class="intro">
-    <p class="kicker">a GEGL filter for GIMP 3 &middot; Colors &gt; Control Points...</p>
-    <h1>Control <span class="red">Points</span></h1>
+    <p class="kicker">A GEGL filter for GIMP 3, under Colors &gt; Control Points...</p>
+    <h1>Control Points</h1>
     <div class="text">
       <p class="lede">Place up to eight points on the image. Each point changes
       brightness, contrast, saturation, warmth and structure of the pixels
@@ -98,7 +98,7 @@
 <div class="wrap">
 
 <section id="p1">
-  <div class="sec-head"><span class="pt">1</span><div><span class="tag">point 1</span><h2>A rose, two points</h2></div></div>
+  <div class="sec-head"><span class="pt">1</span><div><h2>A rose, two points</h2></div></div>
   <div class="text">
     <p>Point 1 on the rose: saturation +40, structure +60, brightness -15.
     Point 2 on the background: brightness -40, saturation -50, size 40,
@@ -114,7 +114,7 @@
 </section>
 
 <section id="p2">
-  <div class="sec-head"><span class="pt">2</span><div><span class="tag">point 2</span><h2>In GIMP</h2></div></div>
+  <div class="sec-head"><span class="pt">2</span><div><h2>In GIMP</h2></div></div>
   <div class="text">
     <p>It is one GEGL operation, <code>control-points:adjust</code>, so in GIMP
     3.2 it is a non-destructive filter: it stays editable on the layer, is
@@ -164,7 +164,7 @@
 </section>
 
 <section id="p3">
-  <div class="sec-head"><span class="pt">3</span><div><span class="tag">point 3</span><h2>Get it</h2></div></div>
+  <div class="sec-head"><span class="pt">3</span><div><h2>Get it</h2></div></div>
   <div class="text">
     <div class="release">
       <p style="margin-top:0"><span class="mono">release v0.1.0, published 2026-11-22</span><br>
@@ -184,7 +184,7 @@
 </section>
 
 <section id="p4">
-  <div class="sec-head"><span class="pt">4</span><div><span class="tag">point 4</span><h2>Build from source</h2></div></div>
+  <div class="sec-head"><span class="pt">4</span><div><h2>Build from source</h2></div></div>
   <div class="text">
     <p>For the native GIMP 3 and its development files. On Debian and Ubuntu:</p>
     <pre><code>sudo apt install gimp libgimp-3.0-dev meson ninja-build
@@ -198,7 +198,7 @@ ninja -C build install</code></pre>
 </section>
 
 <section id="p5">
-  <div class="sec-head"><span class="pt">5</span><div><span class="tag">point 5</span><h2>On the command line</h2></div></div>
+  <div class="sec-head"><span class="pt">5</span><div><h2>On the command line</h2></div></div>
   <div class="text">
     <p>The poppy above, without GIMP:</p>
     <pre><code>gegl photo.jpg -o out.png -- control-points:adjust \
@@ -215,7 +215,7 @@ ninja -C build install</code></pre>
 </section>
 
 <section id="p6">
-  <div class="sec-head"><span class="pt">6</span><div><span class="tag">point 6</span><h2>How a point decides</h2></div></div>
+  <div class="sec-head"><span class="pt">6</span><div><h2>How a point decides</h2></div></div>
   <div class="text">
     <p>A pixel close to a point in space <b>and</b> similar to it in brightness
     and color gets a high weight; a far or different pixel a low one. The
@@ -241,7 +241,7 @@ tau = 25 * 50 / selectivity</div>
 </section>
 
 <section id="p7">
-  <div class="sec-head"><span class="pt">7</span><div><span class="tag">point 7</span><h2>Measured</h2></div></div>
+  <div class="sec-head"><span class="pt">7</span><div><h2>Measured</h2></div></div>
   <div class="cols">
     <div>
       <p>A generated red flower crossed by green leaf stripes, a point on a
@@ -283,7 +283,7 @@ tau = 25 * 50 / selectivity</div>
 </section>
 
 <section id="p8">
-  <div class="sec-head"><span class="pt">8</span><div><span class="tag">point 8</span><h2>Where the idea comes from</h2></div></div>
+  <div class="sec-head"><span class="pt">8</span><div><h2>Where the idea comes from</h2></div></div>
   <div class="text">
     <p>The idea is the U Point technology of Nik Software (Viveza, Color Efex),
     as published in its patents, US 6,728,421 and its family (inventor of the
@@ -316,7 +316,7 @@ tau = 25 * 50 / selectivity</div>
 
 <footer>
   <div class="wrap">
-    gegl-control-points 0.1.0 &middot; GPL-3.0-or-later &middot;
+    gegl-control-points 0.1.0, GPL-3.0-or-later.
     <a href="https://github.com/sandbranch">sandbranch</a>, GIMP 3 plug-ins and GEGL filters
   </div>
 </footer>

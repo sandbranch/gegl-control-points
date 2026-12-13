@@ -3,11 +3,11 @@
    itself, a dot in a ring with its reach drawn around it. */
 
 :root {
-  --paper: #f3efe6;
-  --paper-2: #e9e3d5;
+  --paper: #f0f0ee;
+  --paper-2: #e3e3e0;
   --ink: #1e1c19;
   --ink-2: #4a453d;
-  --rule: #c9c0ad;
+  --rule: #c3c3be;
   --poppy: #b3241b;
   --poppy-dark: #8e1a13;
   --leaf: #2e5a29;
@@ -36,11 +36,10 @@ code { background: var(--paper-2); padding: 0.05em 0.3em; border-radius: 2px; }
 
 pre {
   background: #22201c;
-  color: #eee6d6;
+  color: #e8e8e4;
   padding: 0.9rem 1rem;
   overflow-x: auto;
   line-height: 1.5;
-  border-left: 4px solid var(--poppy);
 }
 pre code { background: none; padding: 0; font-size: 1em; }
 
@@ -56,7 +55,7 @@ pre code { background: none; padding: 0; font-size: 1em; }
   height: 2rem;
   border-radius: 50%;
   border: 2px solid currentColor;
-  font: 700 0.8rem/1 var(--mono);
+  font: 700 0.9rem/1 var(--serif);
   position: relative;
   flex: none;
 }
@@ -81,7 +80,7 @@ pre code { background: none; padding: 0; font-size: 1em; }
   gap: 0.3rem 1.4rem;
   align-items: baseline;
   justify-content: space-between;
-  font: 0.8rem/1.4 var(--mono);
+  font: 0.88rem/1.4 var(--serif);
   color: var(--ink-2);
 }
 .mast a { color: var(--ink-2); }
@@ -89,10 +88,9 @@ pre code { background: none; padding: 0; font-size: 1em; }
 
 .intro { padding: 2.6rem 0 1.4rem; }
 .kicker {
-  font: 0.82rem/1.4 var(--mono);
+  font: 0.95rem/1.4 var(--serif);
   color: var(--ink-2);
   margin: 0 0 0.5rem;
-  letter-spacing: 0.02em;
 }
 h1 {
   font-weight: 400;
@@ -101,7 +99,6 @@ h1 {
   margin: 0 0 1.1rem;
   letter-spacing: -0.01em;
 }
-h1 .red { color: var(--poppy); }
 .lede { font-size: 1.22rem; line-height: 1.55; margin: 0; }
 .lede strong { font-weight: 600; background: linear-gradient(transparent 62%, rgba(179, 36, 27, 0.18) 62%); }
 
@@ -155,7 +152,7 @@ h1 .red { color: var(--poppy); }
   align-items: center;
   gap: 0.35rem;
   margin: 0.7rem 0 0;
-  font: 0.85rem/1 var(--mono);
+  font: 0.92rem/1 var(--serif);
 }
 .show > span { color: var(--ink-2); margin-right: 0.4rem; }
 .show label {
@@ -191,7 +188,7 @@ h1 .red { color: var(--poppy); }
 .legend .pt { color: var(--poppy); margin: 0.35rem 0.4rem 0 0.4rem; }
 .legend li:nth-child(2) .pt { color: var(--leaf); }
 .legend b { font-weight: 600; }
-.legend .mono { display: block; color: var(--ink-2); }
+.legend .mono { display: block; color: var(--ink-2); font-family: inherit; font-size: 0.95rem; }
 
 .caption { color: var(--ink-2); font-size: 0.95rem; margin: 0.9rem 0 0; }
 
@@ -201,7 +198,7 @@ h1 .red { color: var(--poppy); }
   position: sticky;
   top: 0;
   z-index: 5;
-  background: rgba(243, 239, 230, 0.94);
+  background: rgba(240, 240, 238, 0.94);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   margin-top: 2.6rem;
@@ -213,7 +210,7 @@ h1 .red { color: var(--poppy); }
   list-style: none;
   margin: 0;
   padding: 0.55rem 0;
-  font: 0.8rem/1.3 var(--mono);
+  font: 0.9rem/1.3 var(--serif);
 }
 .points-nav a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 .points-nav a:hover { color: var(--poppy); }
@@ -224,7 +221,6 @@ section + section { border-top: 1px solid var(--rule); margin-top: 2rem; }
 
 .sec-head { display: flex; gap: 1.1rem; align-items: center; margin: 0 0 1.2rem; }
 .sec-head .pt { color: var(--poppy); width: 2.4rem; height: 2.4rem; font-size: 0.95rem; }
-.sec-head .tag { display: block; font: 0.78rem/1.2 var(--mono); color: var(--ink-2); letter-spacing: 0.04em; }
 h2 { font-weight: 400; font-size: 1.9rem; line-height: 1.15; margin: 0.1rem 0 0; }
 h3 { font-size: 1.15rem; margin: 1.8rem 0 0.4rem; }
 
@@ -238,7 +234,7 @@ h3 { font-size: 1.15rem; margin: 1.8rem 0 0.4rem; }
 }
 .trip figure { margin: 0; }
 .trip img { width: 100%; height: auto; display: block; }
-.trip figcaption { font: 0.78rem/1.3 var(--mono); color: var(--ink-2); padding-top: 0.35rem; }
+.trip figcaption { font: 0.9rem/1.3 var(--serif); color: var(--ink-2); padding-top: 0.35rem; }
 
 .shot { margin: 1.4rem 0 0; }
 .shot img { width: 100%; height: auto; display: block; box-shadow: 0 0 0 1px var(--ink); }
@@ -256,16 +252,16 @@ dl.sliders > div {
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--rule);
 }
-dl.sliders dt { font: 600 0.86rem/1.5 var(--mono); }
+dl.sliders dt { font-weight: 600; }
 dl.sliders dd { margin: 0; }
 
 .release {
   border: 2px solid var(--ink);
   padding: 1.1rem 1.2rem;
-  background: #fbf8f2;
+  background: #fafaf9;
   margin: 1.2rem 0;
 }
-.release .mono { color: var(--ink-2); }
+.release .mono { color: var(--ink-2); font-family: inherit; font-size: 0.95rem; }
 .release a.dl {
   display: inline-block;
   font: 700 0.95rem/1.3 var(--mono);
@@ -274,13 +270,12 @@ dl.sliders dd { margin: 0; }
 
 table { border-collapse: collapse; font-size: 0.95rem; margin: 1rem 0; width: 100%; }
 th, td { text-align: left; padding: 0.4rem 0.8rem 0.4rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font: 600 0.8rem/1.3 var(--mono); border-bottom: 1px solid var(--ink); }
+th { font-weight: 600; border-bottom: 1px solid var(--ink); }
 td.num { font-family: var(--mono); font-size: 0.88rem; white-space: nowrap; }
 
 .formula {
   font: 0.9rem/1.7 var(--mono);
   background: var(--paper-2);
-  border-left: 4px solid var(--leaf);
   padding: 0.8rem 1rem;
   overflow-x: auto;
   white-space: pre;
@@ -290,7 +285,7 @@ footer {
   margin-top: 3.5rem;
   border-top: 1px solid var(--ink);
   padding: 1.3rem 0 2.6rem;
-  font: 0.82rem/1.6 var(--mono);
+  font-size: 0.92rem;
   color: var(--ink-2);
 }
 footer a { color: var(--ink-2); }
